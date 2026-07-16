@@ -1,132 +1,149 @@
-# Architecture
+# Project Architecture
 
 ## Overview
 
-This project follows a layered architecture.
+This project follows a **Modular Monolith** architecture with **Django as the application core**.
 
+The architecture prioritizes:
+
+- Simplicity
+- Low coupling
+- High cohesion
+- Maintainability
+- Testability
+- Incremental evolution
+
+The project is designed as an MVP. New architectural patterns should only be introduced when justified by real project needs.
+
+---
+
+# Architectural Principles
+
+- Django is the system core.
+- Business logic belongs to Services.
+- Repositories are responsible only for ORM access.
+- Models represent domain entities and contain only entity-specific behavior.
+- Views remain thin.
+- Forms and Serializers validate input.
+- Applications communicate only through their public API.
+- History is preserved whenever business rules require it.
+
+---
+
+# Layers
+
+```
+Presentation
+    ↓
+Application
+    ↓
+Persistence
+```
+
+## Presentation
+
+Responsible for:
+
+- Views
+- Templates
+- Forms
+- Serializers
+
+Contains no business logic.
+
+---
+
+## Application
+
+Responsible for:
+
+- Services
+- Business Rules
+- Analytics
+- Data Import
+- Data Processing
+
+Contains all business logic.
+
+---
+
+## Persistence
+
+Responsible for:
+
+- Repositories
+- Models
+- Django ORM
+
+Contains no business logic.
+
+---
+
+# Request Flow
+
+```
+Request
+    ↓
 View
-↓
-Serializer
-↓
+    ↓
+Form / Serializer
+    ↓
 Service
-↓
+    ↓
 Repository
-↓
+    ↓
 Model
-↓
+    ↓
 Database
+    ↓
+Response
+```
 
-Selectors are responsible for read operations.
+---
 
-Business logic MUST NOT exist in Views, Models or Serializers.
+# Application Communication
 
-## Repository Structure
+Applications communicate only through their public API.
 
-- docs/
-- src/
-  - requirements/
-  - scripts/
-  - config/
-  - apps/
-    - football/
-    - common/
-    - statistics/
-    - reports/
-    - integrations/
+Allowed:
 
-## Football Domain
+```python
+from apps.players.api import get_player
+```
 
-Core entities:
-- Country
-- Competition
-- Season
-- Club
-- Team
-- Player
-- Coach
-- Referee
-- Venue
-- Match
-- MatchEvent
-- Formation
-- Lineup
+Forbidden:
 
-Historical entities:
-- PlayerClubHistory
-- CoachClubHistory
-- PlayerNationalTeamHistory
-- PlayerPositionHistory
+```python
+from apps.players.services import ...
+from apps.players.repositories import ...
+from apps.players.models import ...
+```
 
-## Historical Principle
+---
 
-The system preserves history instead of overwriting state.
+# Historical Principle
 
-Player <-- PlayerClubHistory --> Club
+The system preserves history instead of overwriting state whenever historical information is relevant.
 
-PlayerClubHistory:
-- player
-- club
-- start_date
-- end_date
-- shirt_number
-- contract_type
-- is_loan
-
-Explicit junction entities SHALL be used for many-to-many relationships whenever historical information or business attributes are required.
+Historical relationships should be modeled explicitly.
 
 Example:
 
-Player <-- PlayerCompetition --> Competition
+Player ← PlayerClubHistory → Club
 
-PlayerCompetition may contain:
-- player
-- competition
-- season
-- registration_date
-- deregistration_date
+---
 
-## Internal Structure
+# New Applications
 
-football/
-- models/
-- services/player/
-  - create_player.py
-  - update_player.py
-  - transfer_player.py
-- repositories/player/
-- selectors/player/
-- validators/
-- exceptions/
-- constants/
-- choices/
-- permissions/
-- admin/
+Create a new Django application only when introducing a new business capability.
 
-## Responsibilities
+Do not create one application per entity.
 
-Views:
-- HTTP only
+---
 
-Serializers:
-- Validation
+# Testing
 
-Services:
-- Business logic
-
-Repositories:
-- ORM access
-
-Selectors:
-- Read-only queries
-
-Models:
-- Persistence
-
-## New Apps
-
-Create a new app only for an independent business capability.
-Do not create one app per entity.
-
-## Testing
-
-Mirror production structure whenever practical.
+- Unit tests live inside each application.
+- pytest is the default testing framework.
+- factory_boy is used for factories.
+- Integration tests are created only when interaction between applications must be verified.
