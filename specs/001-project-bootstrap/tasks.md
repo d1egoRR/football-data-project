@@ -24,12 +24,12 @@
 
 **Purpose**: Project initialization and configuration files
 
-- [ ] T001 [P] Configure repository ignore rules in [.gitignore](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.gitignore) to exclude virtual environments, IDE files, cache files, env files, and SQLite databases
-- [ ] T002 Create dependency structure and metadata settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
-- [ ] T003 [P] Configure Ruff linting and formatting settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
-- [ ] T004 [P] Configure pytest and pytest-django settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
-- [ ] T005 [P] Create git hooks configuration in [.pre-commit-config.yaml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.pre-commit-config.yaml) to run Ruff checks automatically
-- [ ] T006 [P] Create local environment variables template in [.env.example](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.env.example)
+- [x] T001 [P] Configure repository ignore rules in [.gitignore](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.gitignore) to exclude virtual environments, IDE files, cache files, env files, and SQLite databases
+- [x] T002 Create dependency structure and metadata settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
+- [x] T003 [P] Configure Ruff linting and formatting settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
+- [x] T004 [P] Configure pytest and pytest-django settings in [pyproject.toml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/pyproject.toml)
+- [x] T005 [P] Create git hooks configuration in [.pre-commit-config.yaml](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.pre-commit-config.yaml) to run Ruff checks automatically
+- [x] T006 [P] Create local environment variables template in [.env.example](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.env.example)
 
 ---
 
@@ -39,8 +39,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create source [src/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src) and test [tests/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests) base directories
-- [ ] T008 Create local configuration file [.env](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.env) copying keys from .env.example
+- [x] T007 Create source [src/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src) and test [tests/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests) base directories
+- [x] T008 Create local configuration file [.env](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/.env) copying keys from .env.example
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -54,12 +54,12 @@
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Install package dependencies in editable mode using `pip install -e .`
-- [ ] T010 [US1] Initialize Django project structure under [src/config/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config) and [src/manage.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/manage.py)
-- [ ] T011 [US1] Create settings isolation package at [src/config/settings/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings) with `__init__.py`, `base.py`, `development.py`, and `production.py`
-- [ ] T012 [US1] Configure settings loading from environment using django-environ in [src/config/settings/development.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings/development.py) and [src/config/settings/base.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings/base.py), ensuring a clear error message is raised if SECRET_KEY is missing
-- [ ] T013 [US1] Apply default Django database migrations using `python src/manage.py migrate` to generate the SQLite database file
-- [ ] T014 [US1] Verify local server runs successfully using `python src/manage.py runserver` and accesses the root welcome page
+- [x] T009 [US1] Install package dependencies in editable mode using `pip install -e .`
+- [x] T010 [US1] Initialize Django project structure under [src/config/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config) and [src/manage.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/manage.py)
+- [x] T011 [US1] Create settings isolation package at [src/config/settings/](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings) with `__init__.py`, `base.py`, `development.py`, and `production.py`
+- [x] T012 [US1] Configure settings loading from environment using django-environ in [src/config/settings/development.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings/development.py) and [src/config/settings/base.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/src/config/settings/base.py), ensuring a clear error message is raised if SECRET_KEY is missing
+- [x] T013 [US1] Apply default Django database migrations using `python src/manage.py migrate` to generate the SQLite database file
+- [x] T014 [US1] Verify local server runs successfully using `python src/manage.py runserver` and accesses the root welcome page
 
 **Checkpoint**: At this point, the Django local development server is fully operational.
 
@@ -73,9 +73,9 @@
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] Create test configuration fixture file [tests/conftest.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests/conftest.py) setting Django testing variables
-- [ ] T016 [P] [US2] Create a basic dummy test in [tests/test_bootstrap.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests/test_bootstrap.py) to assert environment capability and database connectivity
-- [ ] T017 [US2] Run testing suite using `pytest` command to ensure correct test discovery and execution
+- [x] T015 [US2] Create test configuration fixture file [tests/conftest.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests/conftest.py) setting Django testing variables
+- [x] T016 [P] [US2] Create a basic dummy test in [tests/test_bootstrap.py](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/tests/test_bootstrap.py) to assert environment capability and database connectivity
+- [x] T017 [US2] Run testing suite using `pytest` command to ensure correct test discovery and execution
 
 **Checkpoint**: At this point, the testing pipeline is functional and ready for future features.
 
@@ -89,8 +89,8 @@
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Run Ruff checks (`ruff check src/` and `ruff format --check src/`) on Python files under `src/` to ensure PEP 8 formatting rules are satisfied
-- [ ] T019 [US3] Configure git pre-commit hooks locally with `pre-commit install` and verify it runs successfully during commit check
+- [x] T018 [US3] Run Ruff checks (`ruff check src/` and `ruff format --check src/`) on Python files under `src/` to ensure PEP 8 formatting rules are satisfied
+- [x] T019 [US3] Configure git pre-commit hooks locally with `pre-commit install` and verify it runs successfully during commit check
 
 **Checkpoint**: At this point, formatting and code style guidelines are automatically enforced.
 
@@ -100,8 +100,8 @@
 
 **Purpose**: Complete developer documentations and verify end-to-end setups
 
-- [ ] T020 [P] Write comprehensive developer setup instructions in [README.md](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/README.md)
-- [ ] T021 Run all steps in [quickstart.md](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/specs/001-project-bootstrap/quickstart.md) to confirm all acceptance criteria are fully met
+- [x] T020 [P] Write comprehensive developer setup instructions in [README.md](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/README.md)
+- [x] T021 Run all steps in [quickstart.md](file:///c:/Users/Diego/Desktop/ANALISTA%20DE%20DATOS%20DE%20FUTBOL/football_projects/specs/001-project-bootstrap/quickstart.md) to confirm all acceptance criteria are fully met
 
 ---
 
