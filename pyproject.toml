@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-data-project"
+version = "0.1.0"
+description = "Football Data Analysis Platform"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Diego", email = "diego@example.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Framework :: Django",
+]
+dependencies = [
+    "django>=5.0",
+    "django-environ>=0.11.2",
+    "pytest>=8.0.0",
+    "pytest-django>=4.8.0",
+    "factory-boy>=3.3.0",
+    "ruff>=0.3.0",
+    "pre-commit>=3.6.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["config"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+exclude = [
+    "virtualenv",
+    ".agents",
+    ".specify",
+    "migrations",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "RUF", # Ruff-specific rules
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"src/config/settings/*.py" = ["F403", "F405", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.development"
+python_files = ["test_*.py", "*_test.py"]
+pythonpath = ["src"]
+addopts = "--ds=config.settings.development --reuse-db"

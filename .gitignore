@@ -1,3 +1,34 @@
-virtualenv
-.agents
+# Virtual environments
+virtualenv/
+.venv/
+venv/
+ENV/
 
+# Spec-kit and agent-specific files
+.agents/
+
+# Python caching & build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Databases & local environment
+db.sqlite3
+*.sqlite3
+.env
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE configurations
+.vscode/
+.idea/
+*.suo
+*.user
